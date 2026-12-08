@@ -125,6 +125,10 @@ This key is injected at build time into `BuildConfig.TMDB_API_KEY` (see `app/bui
 
 > ℹ️ The `local.properties` file must also contain the Android SDK path (`sdk.dir=…`), usually filled in automatically by Android Studio.
 
+Release signing uses a separate, non-versioned `keystore.properties` file at the project root
+(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) — see
+[docs/development/release.md](docs/development/release.md).
+
 ## 🚀 Build & Run
 
 From the command line:
@@ -136,6 +140,9 @@ From the command line:
 # Install on the connected device/emulator
 ./gradlew installDebug
 
+# Build the signed release APK (sideload / sharing)
+./gradlew assembleRelease
+
 # Run unit tests
 ./gradlew test
 
@@ -146,6 +153,12 @@ From the command line:
 On Windows, use `gradlew.bat` instead of `./gradlew`.
 
 **Debug** builds use the `.debug` application suffix and the `spinoffapp` version suffix.
+
+**Release** builds are signed with a personal keystore described in a non-versioned
+`keystore.properties` file (keystore kept outside the repository). The signed APK is written to
+`app/build/outputs/apk/release/app-release.apk`; without `keystore.properties` the variant stays
+unsigned. The full procedure (keystore creation, versioning, verification, sharing) is described
+in [docs/development/release.md](docs/development/release.md).
 
 ## 📂 Project Structure
 

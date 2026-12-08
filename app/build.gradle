@@ -5,6 +5,15 @@ plugins {
 Properties properties = new Properties()
 properties.load(project.rootProject.file('local.properties').newDataInputStream())
 
+// Release signing is optional: it is enabled only when the (non-versioned) keystore.properties
+// file exists. Without it, the release variant stays unsigned and `assembleRelease` still works.
+File keystorePropertiesFile = rootProject.file('keystore.properties')
+Properties keystoreProperties = new Properties()
+boolean hasReleaseKeystore = keystorePropertiesFile.exists()
+if (hasReleaseKeystore) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
 android {
     compileSdkVersion 37
     defaultConfig {
@@ -24,10 +33,29 @@ android {
         }
         buildConfigField "String", "TMDB_API_KEY", "${properties.getProperty('tmdb.api.key')}"
     }
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            release {
+                // storeFile is absolute (recommended, keeps the keystore out of the repository)
+                // or relative to the project root.
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                // minSdk 26 >= 24: v1 (JAR) signing is useless, v2 + v3 are enough.
+                enableV1Signing false
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            }
         }
         debug {
             applicationIdSuffix '.debug'
