@@ -145,9 +145,9 @@ public class NotificationUtils {
                 .setContentIntent(buildSerieIntent(release.serieId()))
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT);
         if (poster != null) {
-            builder.setLargeIcon(poster)
+            builder.setLargeIcon(NotificationImageUtils.buildLargeIcon(poster))
                     .setStyle(new NotificationCompat.BigPictureStyle()
-                            .bigPicture(poster)
+                            .bigPicture(NotificationImageUtils.buildBigPicture(poster))
                             .setBigContentTitle(release.serieName())
                             .setSummaryText(content));
         }
