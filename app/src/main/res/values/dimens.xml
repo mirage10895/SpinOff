@@ -55,6 +55,12 @@
     <dimen name="fast_scroll_bar_width">5dp</dimen>
     <dimen name="fast_scroll_screen_margin">4dp</dimen>
 
+    <!-- Library statistics: rows of the "Tops" card. -->
+    <dimen name="stats_top_row_padding_vertical">12dp</dimen>
+    <dimen name="stats_top_value_margin">4dp</dimen>
+    <dimen name="stats_top_value_size">18sp</dimen>
+    <dimen name="stats_top_count_size">14sp</dimen>
+
     <!-- Search bar: pill-shaped field with a leading lens and a trailing clear button. The clear
          button keeps a 48dp touch target; its visible circle is inset inside that target. -->
     <dimen name="search_bar_min_height">56dp</dimen>

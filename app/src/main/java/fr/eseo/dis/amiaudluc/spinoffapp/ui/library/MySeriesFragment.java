@@ -70,8 +70,8 @@ public class MySeriesFragment extends BaseLibraryFragment {
                     .withLegendInto(binding.genreRepartitionCard.legendContainer);
         }
 
-        // Combination
-        binding.topCombinationValue.setText(stats.getTopCombination());
+        // Tops
+        bindTops(stats);
 
         // Decades
         if (stats.getTopDecades() != null) {

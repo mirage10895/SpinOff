@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One row of the library "Tops" card: a label, then the highlighted value with the number of
+     titles it comes from. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/stats_top_row_padding_vertical"
+    android:paddingBottom="@dimen/stats_top_row_padding_vertical">
+
+    <TextView
+        android:id="@+id/top_label"
+        style="@style/BentoLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="Top Actor" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/stats_top_value_margin"
+        android:baselineAligned="false"
+        android:gravity="bottom"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/top_value"
+            style="@style/BentoValue"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/colorPrimary"
+            android:textSize="@dimen/stats_top_value_size"
+            tools:text="Tom Hanks" />
+
+        <TextView
+            android:id="@+id/top_count"
+            style="@style/BentoValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/text_margin"
+            android:textColor="@color/white"
+            android:fontFamily="sans-serif"
+            android:textSize="@dimen/stats_top_count_size"
+            tools:text="12 titles" />
+
+    </LinearLayout>
+
+</LinearLayout>

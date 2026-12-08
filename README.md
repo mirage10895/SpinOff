@@ -53,7 +53,7 @@ All metadata comes from the **TMDB** API (titles, posters, IMDb ratings, genres,
   - Add / remove movies and TV shows.
   - Watchlist and "watched / not watched" tracking.
   - Season-by-season and episode-by-episode tracking.
-- **Personal statistics** (movies and TV shows): total watch time, number of movies / seasons / episodes watched, preferred genres, distribution by years and decades, average/median ratings, top actors and directors, original languages, Hollywood vs. international…
+- **Personal statistics** (movies and TV shows): total watch time, number of movies / seasons / episodes watched, preferred genres, top genre combination / actor / director / production country, distribution by years and decades, average/median ratings, original languages, Hollywood vs. international…
 - **Backup**: export / import your library as **JSON**.
 - **Background sync**: periodic series updates via **WorkManager** — a lightweight daily release check plus a full metadata refresh every 10 days.
 - **Release notifications**: get notified when a new episode or season of a series in your library is released (toggle in the library settings).

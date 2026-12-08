@@ -15,9 +15,11 @@ import androidx.fragment.app.Fragment;
 
 import fr.eseo.dis.amiaudluc.R;
 import fr.eseo.dis.amiaudluc.databinding.FragmentMyMediasBinding;
+import fr.eseo.dis.amiaudluc.databinding.ItemStatTopRowBinding;
 import fr.eseo.dis.amiaudluc.spinoffapp.ui.common.FragmentType;
 import fr.eseo.dis.amiaudluc.spinoffapp.ui.common.ItemInterface;
 import fr.eseo.dis.amiaudluc.spinoffapp.viewmodel.library.LibraryFilter;
+import fr.eseo.dis.amiaudluc.spinoffapp.viewmodel.stats.LibraryTops;
 
 public abstract class BaseLibraryFragment extends Fragment implements ItemInterface {
 
@@ -58,6 +60,35 @@ public abstract class BaseLibraryFragment extends Fragment implements ItemInterf
 
     protected abstract FragmentType getFragmentType();
     protected abstract void setupViewModel();
+
+    /**
+     * Fills the "Tops" card with the four highlights shared by movies and series: the most
+     * frequent genre combination, actor, director and production country, each with the number
+     * of titles it comes from.
+     */
+    protected void bindTops(LibraryTops tops) {
+        bindTop(binding.topsGenreRow, R.string.stats_top_genre_combination,
+                tops.getTopCombination(), tops.getTopCombinationCount());
+        bindTop(binding.topsActorRow, R.string.stats_top_actor,
+                tops.getTopActor(), tops.getTopActorCount());
+        bindTop(binding.topsDirectorRow, R.string.stats_top_director,
+                tops.getTopDirector(), tops.getTopDirectorCount());
+        bindTop(binding.topsCountryRow, R.string.stats_top_country,
+                tops.getTopOrigin(), tops.getTopOriginCount());
+    }
+
+    private void bindTop(ItemStatTopRowBinding row, int labelRes, String value, int count) {
+        row.topLabel.setText(labelRes);
+        row.topValue.setText(orNoData(value));
+        row.topCount.setText(count > 0
+                ? getResources().getQuantityString(R.plurals.stats_top_count, count, count)
+                : "");
+    }
+
+    /** A missing top value is displayed as a neutral dash instead of leaving the row empty. */
+    private String orNoData(String value) {
+        return value == null || value.isEmpty() ? getString(R.string.stats_no_data) : value;
+    }
 
     @Override
     public void onDestroyView() {

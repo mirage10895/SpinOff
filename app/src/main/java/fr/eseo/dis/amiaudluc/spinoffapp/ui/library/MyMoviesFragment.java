@@ -70,8 +70,8 @@ public class MyMoviesFragment extends BaseLibraryFragment {
                     .withLegendInto(binding.genreRepartitionCard.legendContainer);
         }
 
-        // Combination
-        binding.topCombinationValue.setText(stats.getTopCombination());
+        // Tops
+        bindTops(stats);
 
         // Decades (Year distribution modified to Decades)
         if (stats.getTopDecades() != null) {

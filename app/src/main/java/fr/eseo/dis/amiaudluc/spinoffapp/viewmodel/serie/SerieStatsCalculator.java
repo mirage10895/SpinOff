@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -56,7 +57,6 @@ public final class SerieStatsCalculator {
         List<Double> ratings = new ArrayList<>();
         Map<String, Integer> actorCounts = new HashMap<>();
         Map<String, Integer> directorCounts = new HashMap<>();
-        Map<String, Integer> actorNetworkCounts = new HashMap<>();
         Map<String, Integer> originCounts = new HashMap<>();
         Map<String, Integer> languageCounts = new HashMap<>();
 
@@ -122,17 +122,10 @@ public final class SerieStatsCalculator {
                 ratings.add(serie.getVoteAverage());
             }
 
-            // Actors & Network
+            // Actors (billed cast only)
             if (serie.getActors() != null && !serie.getActors().isEmpty()) {
-                Set<String> trimmedActors = StatUtils.extractTrimmedValues(serie.getActors());
-                StatUtils.fillMapCount(actorCounts, trimmedActors);
-                // Network (pairs)
-                StatUtils.fillMapCount(
-                        actorNetworkCounts,
-                        StatUtils.extractPairs(trimmedActors).stream()
-                                .map(pair -> pair.first + " & " + pair.second)
-                                .collect(Collectors.toSet())
-                );
+                StatUtils.fillMapCount(actorCounts, StatUtils.extractTrimmedValues(
+                        serie.getActors(), StatUtils.BILLED_ACTORS_LIMIT));
             }
 
             // Directors
@@ -147,7 +140,7 @@ public final class SerieStatsCalculator {
 
             // Language
             if (serie.getOriginalLanguage() != null) {
-                StatUtils.fillMapCount(languageCounts, Set.of(serie.getOriginalLanguage().toUpperCase()));
+                StatUtils.fillMapCount(languageCounts, Set.of(serie.getOriginalLanguage().toUpperCase(Locale.ROOT)));
             }
         }
 
@@ -165,10 +158,9 @@ public final class SerieStatsCalculator {
 
         // Process Combinations
         if (!combinationCounts.isEmpty()) {
-            stats.setTopCombination(combinationCounts.entrySet().stream()
-                    .max(Map.Entry.comparingByValue())
-                    .map(Map.Entry::getKey)
-                    .orElse(""));
+            Map.Entry<String, Integer> top = StatUtils.topEntry(combinationCounts);
+            stats.setTopCombination(top.getKey());
+            stats.setTopCombinationCount(top.getValue());
         }
 
         // Process Decades
@@ -187,16 +179,15 @@ public final class SerieStatsCalculator {
         // Process Actors & Directors
         if (!actorCounts.isEmpty()) {
             stats.setTopActors(StatUtils.topNWithOther(actorCounts, 5));
+            Map.Entry<String, Integer> top = StatUtils.topEntry(actorCounts);
+            stats.setTopActor(top.getKey());
+            stats.setTopActorCount(top.getValue());
         }
         if (!directorCounts.isEmpty()) {
             stats.setTopDirectors(StatUtils.topNWithOther(directorCounts, 5));
-        }
-
-        // Process Network
-        if (!actorNetworkCounts.isEmpty()) {
-            stats.setTopActorNetwork(actorNetworkCounts.entrySet().stream()
-                    .max(Map.Entry.comparingByValue())
-                    .orElseGet(() -> Map.entry("", 0)));
+            Map.Entry<String, Integer> top = StatUtils.topEntry(directorCounts);
+            stats.setTopDirector(top.getKey());
+            stats.setTopDirectorCount(top.getValue());
         }
 
         // Process Origins & Languages
@@ -204,7 +195,9 @@ public final class SerieStatsCalculator {
             stats.setTopOrigins(originCounts.entrySet().stream()
                     .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
                     .collect(Collectors.toList()));
-            stats.setTopOrigin(stats.getTopOrigins().get(0).getKey());
+            Map.Entry<String, Integer> top = StatUtils.topEntry(originCounts);
+            stats.setTopOrigin(top.getKey());
+            stats.setTopOriginCount(top.getValue());
         }
         if (!languageCounts.isEmpty()) {
             stats.setTopLanguages(StatUtils.topNWithOther(languageCounts, 5));

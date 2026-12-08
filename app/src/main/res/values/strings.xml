@@ -115,6 +115,15 @@
     <string name="stats_genres_preferred">Preferred Genres</string>
     <string name="stats_top_genre">Top Genre</string>
     <string name="stats_top_genre_combination">Top Genre Combination</string>
+    <string name="stats_tops">Tops</string>
+    <string name="stats_top_actor">Top Actor</string>
+    <string name="stats_top_director">Top Director</string>
+    <string name="stats_top_country">Top Production Country</string>
+    <string name="stats_no_data">—</string>
+    <plurals name="stats_top_count">
+        <item quantity="one">%d title</item>
+        <item quantity="other">%d titles</item>
+    </plurals>
     <string name="stats_years_distribution">Years Distribution</string>
     <string name="stats_top_year">Top Decade</string>
     <string name="stats_decades_distribution">Decades Distribution</string>
@@ -123,7 +132,6 @@
     <string name="stats_median_rating">Median: %.1f</string>
     <string name="stats_top_actors">Top Actors</string>
     <string name="stats_top_directors">Top Directors</string>
-    <string name="stats_actor_network">Actor Network</string>
     <string name="stats_hollywood_vs_intl_title">Top Origin</string>
     <string name="stats_hollywood_vs_intl">Hollywood vs International</string>
     <string name="stats_languages">Original Languages</string>

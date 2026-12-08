@@ -80,6 +80,33 @@ of tiles split into sections. The user can order and section it in four ways:
   would otherwise keep the tile that was visible before the change and rearrange the rest
   around it.
 
+## Library statistics
+
+The My Library screen (movies and series tabs) shows personal statistics aggregated from the
+watched entries of the Room library: total watch time, preferred genres and decades distribution,
+and a **Tops** card with the most frequent genre combination, actor, director and production
+country. Each top also displays the number of library titles it comes from, so the values can be
+compared at a glance.
+
+The aggregation is pure and unit tested:
+
+| Media | Calculator | Provider |
+|---|---|---|
+| Movies | `MovieStatsCalculator` | `MovieStatsProvider` |
+| Series | `SerieStatsCalculator` | `SerieStatsProvider` |
+
+Both stats implement the `LibraryTops` contract (value + occurrence count for each top), so the
+library screen binds movies and series with the same code.
+
+Each provider observes the Room sources and runs the calculator on a dedicated background
+executor, coalescing the invalidations of a single write into one recomputation. Only watched
+entries feed the statistics; watchlist entries only feed their count.
+
+The comma separated metadata columns (`genres`, `actors`, `directors`, `production_countries`)
+are split into all their trimmed values by `StatUtils.extractTrimmedValues`. The top actor only
+keeps the first `StatUtils.BILLED_ACTORS_LIMIT` (10) billed names of each title, so background
+cast members never rank.
+
 ## Settings and About
 
 The library settings bottom sheet (`LibrarySettingsBottomSheet`) is the single settings entry
@@ -146,7 +173,10 @@ Rules of the detector:
 
 Notification content: one notification per serie (id = serie id), with the serie poster as large
 icon and big picture, deep linking to `SerieActivity`. The poster is downloaded **before** posting
-so the notification is complete when it appears. The releases of the same run share the
+so the notification is complete when it appears. The raw TMDB poster is portrait (2:3) while the
+notification surfaces are square (large icon) and wide (big picture, ~2:1): `NotificationImageUtils`
+therefore recomposes it — whole poster centred on a blurred, darkened copy of itself — instead of
+letting the system crop it. The blur is a cheap downscale/upscale, so no extra dependency. The releases of the same run share the
 `serie_releases` group and are bundled behind a summary notification (id `0`) when there are at
 least two; tapping the summary opens the library.
 
