@@ -11,4 +11,6 @@
     <color name="color_card_outline">#22FFFFFF</color>
     <color name="color_primary_ripple">#334F9DA6</color>
     <color name="search_clear_background">#3A3A3A</color>
+    <!-- Brand colour of the logo artwork (launcher icon and in-app illustration). -->
+    <color name="logo_cyan">#36D3E4</color>
 </resources>

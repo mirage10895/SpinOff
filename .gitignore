@@ -8,6 +8,7 @@ opencode.jsonc
 
 # Log/OS Files
 *.log
+.DS_Store
 
 # Android Studio generated files and folders
 captures/
@@ -15,6 +16,7 @@ captures/
 .cxx/
 *.aab
 *.apk
+app/release/
 output-metadata.json
 
 # IntelliJ

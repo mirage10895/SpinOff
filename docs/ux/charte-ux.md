@@ -95,10 +95,12 @@ Reuse these styles instead of redefining them:
 
 - The app ships an **adaptive icon only** (`minSdk 26`): `res/mipmap-anydpi/ic_launcher.xml` and `ic_launcher_round.xml`. **Never add legacy `mipmap-*dpi` PNGs** — they would never be loaded.
 - The adaptive icon is composed of:
-  - background: `@color/ic_launcher_background` (`#233142`, dark navy);
-  - foreground: `@drawable/ic_launcher_foreground` (vector "SPIN-OFF" ticket + popcorn);
-  - monochrome: `@drawable/ic_launcher_monochrome` (silhouette used by Android 13+ themed icons).
-- `ic_launcher_monochrome.xml` is derived from `ic_launcher_foreground.xml`: update both together when the artwork changes.
+  - background: `@color/ic_launcher_background` (`#070B17`, near-black navy);
+  - foreground: `@drawable/ic_launcher_foreground` (cyan popcorn-bucket outline: bucket + popcorn, one flat stroke);
+  - monochrome: `@drawable/ic_launcher_monochrome` (same outline in a single colour, used by Android 13+ themed icons).
+- The artwork is a **single stroked path** (`500×500` viewport, `26.52` stroke, round caps and joins) painted with `@color/logo_cyan` (`#36D3E4`, a brightened `colorPrimary`): no glow, gradient or filter is needed, and it renders identically at every density. Keep `ic_launcher_foreground`, `ic_launcher_monochrome` and `logo_no_back` in sync with the source artwork.
+- The foreground is centred with a deliberate margin inside the adaptive-icon safe zone (66dp circle): the artwork is scaled to `0.80` so it does not look oversized next to the other launcher icons.
+- `app/src/main/ic_launcher-web.png` (512×512) is the store/web version of the same artwork: regenerate it whenever the logo changes.
 - `AndroidManifest.xml` references `@mipmap/ic_launcher` and `@mipmap/ic_launcher_round`.
 
 ### Splash screen
@@ -110,7 +112,7 @@ Reuse these styles instead of redefining them:
 
 ### In-app illustration
 
-- `@drawable/logo_no_back` (WebP, `drawable-nodpi`) is the only in-app version of the logo. It is used **solely** as the search screen's empty-state illustration (`layout/fragment_search_container.xml`), shared by the idle, "no results" and error states — only the caption text changes.
+- `@drawable/logo_no_back` (vector, no background) is the only in-app version of the logo. It is used **solely** as the search screen's empty-state illustration (`layout/fragment_search_container.xml`), shared by the idle, "no results" and error states — only the caption text changes. The dark navy background of the launcher icon is not repeated: the screen background provides it.
 - It is decorative: keep a `contentDescription` consistent with the surrounding context and never use it as a fallback for a missing content image.
 
 ### Media placeholders
